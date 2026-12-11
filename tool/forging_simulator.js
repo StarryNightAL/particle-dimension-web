@@ -229,6 +229,8 @@ export const particleForgeTool = {
                 flex-direction: column;
                 gap: 14px;
                 align-self: stretch;
+                height: 0;          /* 不参与 grid 行高，行高由左侧决定 */
+                min-height: 100%;   /* 再撑满左侧那一行 */
             }
             .forge-side .forge-section {
                 background: rgba(20, 20, 40, 0.55);
@@ -238,6 +240,7 @@ export const particleForgeTool = {
                 display: flex;
                 flex-direction: column;
                 flex: 1;
+                min-height: 0;
             }
             .forge-side .forge-subtitle {
                 font-size: 0.92rem;
@@ -274,7 +277,9 @@ export const particleForgeTool = {
                 border: 1px solid rgba(255, 255, 255, 0.08);
                 border-radius: 10px;
                 padding: 14px;
-                height: 700px;
+                height: auto;
+                flex: 1 1 auto;
+                min-height: 0;
                 overflow-y: auto;
                 font-size: 1rem;
                 color: var(--text-secondary, #b0b0c8);
