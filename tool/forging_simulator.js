@@ -223,6 +223,40 @@ export const particleForgeTool = {
             .forge-app .forge-log .warning { color: #fbbf24; }
             .forge-app .forge-log .error { color: #f87171; }
             .forge-app .forge-log .info { color: #94a3b8; }
+            /* 目标搜索 / 设定数值：只显示当前面板，高度由 JS 锁定为较高者，切换不重影也不跳动 */
+            .forge-app .forge-tabs {
+                display: flex;
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+            .forge-app .forge-tab {
+                padding: 7px 14px;
+                border-radius: 8px;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                background: rgba(255, 255, 255, 0.04);
+                color: #c0c0d8;
+                font-family: inherit;
+                font-size: 0.85rem;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+            .forge-app .forge-tab:hover { background: rgba(255, 255, 255, 0.1); }
+            .forge-app .forge-tab.active {
+                background: rgba(94, 234, 219, 0.15);
+                border-color: var(--accent-cyan, #5eeadb);
+                color: #fff;
+            }
+            .forge-app .forge-tab-body { display: grid; }
+            .forge-app .forge-panel {
+                display: none;
+                grid-area: 1 / 1;
+            }
+            .forge-app .forge-panel.active { display: block; }
+            /* 仅用于测量未激活面板高度，不参与绘制 */
+            .forge-app .forge-panel.measuring {
+                display: block;
+                visibility: hidden;
+            }
             /* 右侧使用说明区（与左侧等高对齐） */
             .forge-side {
                 display: flex;
@@ -452,25 +486,44 @@ export const particleForgeTool = {
                 </div>
 
                 <div class="forge-section">
-                    <div class="forge-subtitle">🎯 目标搜索</div>
-                    <div class="forge-targets">
-                        <label>粒子含量目标<input type="number" id="forge-target-content" min="1" max="299" value="250"></label>
-                        <label>粒子混乱度目标<input type="number" id="forge-target-chaos" min="1" max="299" value="150"></label>
-                        <label>结构稳定度目标<input type="number" id="forge-target-stability" min="1" max="299" value="290"></label>
+                    <div class="forge-subtitle">🎯 目标搜索和设定数值</div>
+                    <div class="forge-tabs">
+                        <button type="button" class="forge-tab active" data-tab="search">目标搜索</button>
+                        <button type="button" class="forge-tab" data-tab="set">设定数值</button>
                     </div>
-                    <div class="forge-row">
-                        <label class="forge-check"><input type="checkbox" id="forge-use-rare" checked> 使用珍贵材料</label>
-                        <select id="forge-depth">
-                            <option value="6">6步(快速)</option>
-                            <option value="8" selected>8步(推荐)</option>
-                            <option value="10">10步(较慢)</option>
-                            <option value="12">12步(慢)</option>
-                        </select>
-                        <button class="forge-btn" id="forge-search">开始搜索</button>
+                    <div class="forge-tab-body">
+                        <div class="forge-panel active" data-panel="search">
+                            <div class="forge-targets">
+                                <label>粒子含量目标<input type="number" id="forge-target-content" min="1" max="299" value="250"></label>
+                                <label>粒子混乱度目标<input type="number" id="forge-target-chaos" min="1" max="299" value="150"></label>
+                                <label>结构稳定度目标<input type="number" id="forge-target-stability" min="1" max="299" value="290"></label>
+                            </div>
+                            <div class="forge-row">
+                                <label class="forge-check"><input type="checkbox" id="forge-use-rare" checked> 使用珍贵材料</label>
+                                <select id="forge-depth">
+                                    <option value="6">6步(快速)</option>
+                                    <option value="8" selected>8步(推荐)</option>
+                                    <option value="10">10步(较慢)</option>
+                                    <option value="12">12步(慢)</option>
+                                </select>
+                                <button class="forge-btn" id="forge-search">开始搜索</button>
+                            </div>
+                            <div class="forge-search-stats" id="forge-search-stats"></div>
+                            <div class="forge-result" id="forge-result" style="display:none"></div>
+                            <div id="forge-search-status"></div>
+                        </div>
+                        <div class="forge-panel" data-panel="set">
+                            <div class="forge-targets">
+                                <label>粒子含量<input type="number" id="forge-set-content" min="1" max="299" value="200"></label>
+                                <label>粒子混乱度<input type="number" id="forge-set-chaos" min="1" max="299" value="120"></label>
+                                <label>结构稳定度<input type="number" id="forge-set-stability" min="1" max="299" value="100"></label>
+                            </div>
+                            <div class="forge-row" style="margin-bottom:0">
+                                <button class="forge-btn" id="forge-apply-set">设定</button>
+                                <span class="forge-hint" style="margin-top:0">直接修改当前模拟数值，不消耗降低机会</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="forge-search-stats" id="forge-search-stats"></div>
-                    <div class="forge-result" id="forge-result" style="display:none"></div>
-                    <div id="forge-search-status"></div>
                 </div>
             </div>
             <div class="forge-side">
@@ -618,6 +671,14 @@ export const particleForgeTool = {
         const searchStatus = container.querySelector('#forge-search-status');
         const searchDepth = container.querySelector('#forge-depth');
         const searchStats = container.querySelector('#forge-search-stats');
+        const tabBtns = container.querySelectorAll('.forge-tab');
+        const panels = container.querySelectorAll('.forge-panel');
+        const tabBody = container.querySelector('.forge-tab-body');
+        const setContent = container.querySelector('#forge-set-content');
+        const setChaos = container.querySelector('#forge-set-chaos');
+        const setStability = container.querySelector('#forge-set-stability');
+        const applySetBtn = container.querySelector('#forge-apply-set');
+        const setPanel = container.querySelector('.forge-panel[data-panel="set"]');
         const templateBtns = container.querySelectorAll('.forge-tpl');
         const useRareMaterialsCheckbox = container.querySelector('#forge-use-rare');
         const finalBtn = container.querySelector('#forge-final-btn');
@@ -629,7 +690,30 @@ export const particleForgeTool = {
             chaosEl.textContent = state.chaos;
             stabilityEl.textContent = state.stability;
             reduceCountEl.textContent = state.reduceChances;
+            if (setPanel && setPanel.classList.contains('active')) {
+                syncSetInputs();
+            }
             updateStatus();
+        }
+
+        function syncSetInputs() {
+            if (!setContent) return;
+            setContent.value = state.content;
+            setChaos.value = state.chaos;
+            setStability.value = state.stability;
+        }
+
+        // 测量两个面板的高度，把容器锁到较高者，避免切换时高度跳动
+        function lockTabHeight() {
+            if (!tabBody) return;
+            const heights = Array.from(panels).map(panel => {
+                if (panel.classList.contains('active')) return panel.offsetHeight;
+                panel.classList.add('measuring');
+                const height = panel.offsetHeight;
+                panel.classList.remove('measuring');
+                return height;
+            });
+            tabBody.style.minHeight = Math.max(0, ...heights) + 'px';
         }
 
         function isValidState() {
@@ -681,6 +765,42 @@ export const particleForgeTool = {
             logEl.appendChild(entry);
             logEl.scrollTop = logEl.scrollHeight;
         }
+
+        // 目标搜索 / 设定数值 面板切换
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tab = btn.dataset.tab;
+                if (btn.classList.contains('active')) return;
+                lockTabHeight();
+                tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+                panels.forEach(p => p.classList.toggle('active', p.dataset.panel === tab));
+                if (tab === 'set') syncSetInputs();
+                addLog(`切换到${tab === 'set' ? '设定数值' : '目标搜索'}`, "info");
+            });
+        });
+
+        // 直接设定当前模拟数值
+        applySetBtn.addEventListener('click', () => {
+            const next = {
+                content: parseInt(setContent.value, 10),
+                chaos: parseInt(setChaos.value, 10),
+                stability: parseInt(setStability.value, 10)
+            };
+            if ([next.content, next.chaos, next.stability].some(v => !Number.isInteger(v) || v < 1 || v > 299)) {
+                alert("请输入 1 到 299 之间的有效数值");
+                return;
+            }
+            const old = { content: state.content, chaos: state.chaos, stability: state.stability };
+            state.content = next.content;
+            state.chaos = next.chaos;
+            state.stability = next.stability;
+            updateDisplay();
+            addLog(
+                `设定数值: 含量=${state.content}, 混乱度=${state.chaos}, 稳定度=${state.stability}` +
+                `（设定前: 含量=${old.content}, 混乱度=${old.chaos}, 稳定度=${old.stability}）`,
+                "info"
+            );
+        });
 
         // ---------- 6. 事件绑定 ----------
         templateBtns.forEach(btn => {
@@ -1282,5 +1402,12 @@ export const particleForgeTool = {
         });
         // 默认展示「锻造须看」内容
         renderDoc(docBtns[0].dataset.doc);
+
+        // 初始化：锁定面板高度；窗口缩放、字体加载后重新测量
+        lockTabHeight();
+        window.addEventListener('resize', lockTabHeight);
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(lockTabHeight);
+        }
     }
 };
