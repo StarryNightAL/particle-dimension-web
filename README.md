@@ -136,6 +136,8 @@ http://localhost:8000/
 
 站点中的链接均使用相对路径；`script.js` 会根据当前是否位于 `page/`、`tool/`、`fun/` 自动补 `../`，因此无论部署在根域名、`*.pages.dev` 子域还是 GitHub Pages 的项目子路径下都能正常工作。
 
+例外：`404.html` 的“返回首页”按钮固定指向 `/`，仅在根域名 / `*.pages.dev` 下正确；若部署在 GitHub Pages 项目子路径，请将该链接改为对应子路径。
+
 ## 数据管线
 
 物品与 BOSS 页面采用“规范 + 数据 + 生成脚本”的方式维护，源文件放在 `build/`，完整说明见 [`build/README.md`](build/README.md)。

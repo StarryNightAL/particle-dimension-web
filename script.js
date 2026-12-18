@@ -28,6 +28,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // 粒子背景动画
 (function() {
+    // 用户开启“减少动态效果”时不再播放粒子动画
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const canvas = document.getElementById('particle-canvas');
     const ctx = canvas.getContext('2d');
     let width, height;
@@ -91,10 +94,14 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         width = window.innerWidth;
         height = window.innerHeight;
-        canvas.width = width;
-        canvas.height = height;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         const targetCount = 110; // 强制 PC 端：固定粒子数量，不随窗口缩放
         while (particles.length < targetCount) particles.push(new Particle());
         while (particles.length > targetCount) particles.pop();
@@ -148,6 +155,6 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('resize', resizeCanvas);
     document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
     document.addEventListener('mouseleave', () => { mouseX = -9999; mouseY = -9999; });
-    document.addEventListener('touchmove', e => { if (e.touches[0]) { mouseX = e.touches[0].clientX; mouseY = e.touches[0].clientY; } });
+    document.addEventListener('touchmove', e => { if (e.touches[0]) { mouseX = e.touches[0].clientX; mouseY = e.touches[0].clientY; } }, { passive: true });
     document.addEventListener('touchend', () => { mouseX = -9999; mouseY = -9999; });
 })();

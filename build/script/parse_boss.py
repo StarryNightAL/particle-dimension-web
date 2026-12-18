@@ -699,6 +699,7 @@ def main() -> int:
     print(f"规范化数据：{args.out}")
     print(f"正文片段：{OUT_HTML}")
     print(f"生成页面：{args.page}")
+    print("提醒：结果只写入 new_boss.html，请手动确认并替换 page/boss.html。")
 
     if warnings:
         print(f"\n[警告 {len(warnings)} 条]")

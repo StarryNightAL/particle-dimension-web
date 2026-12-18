@@ -380,3 +380,4 @@ if __name__ == "__main__":
     print(f"片段备份：{OUT_HTML}")
     print(f"数据备份：{OUT_JSON}")
     print(f"生成页面：{PAGE_ITEM}")
+    print("提醒：结果只写入 new_item.html，请手动确认并替换 page/item.html。")

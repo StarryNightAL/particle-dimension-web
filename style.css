@@ -595,3 +595,15 @@ body {
 .fold-box.fold-warn .fold-header {
     border-left-color: var(--accent-gold);
 }
+
+/* 用户开启“减少动态效果”时禁用过渡与动画 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
