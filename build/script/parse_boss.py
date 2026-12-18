@@ -406,6 +406,8 @@ def build(root: dict, maps: dict) -> tuple[dict, list, list]:
                 sub["bosses"].append(boss)
 
         region["sub_regions"] = list(sub_map.values())
+        if not region["bosses"] and not region["sub_regions"]:
+            continue  # 空区域（如预留的「特殊区域」）不渲染
         regions.append(region)
 
     data = {

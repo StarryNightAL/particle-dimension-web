@@ -55,6 +55,7 @@ HTML 的 id：mine_cave
 
 注解：
 · region 必须与所在 bosses 的 key 一致；新增区域时同时更新下方映射表
+· 「特殊区域」用于区域未被定义或区域特殊的 BOSS
 · sub_region 为 null（JSON null）表示该 BOSS 直属主区域，不生成子标题
 · 页面顺序由 bosses 中各 region 的书写顺序决定，region 内按数组顺序渲染
 ```
@@ -69,6 +70,7 @@ region
 矿洞与晶海=cave_and_crystal_ocean
 地狱=nether
 末地=end
+特殊区域=special_region
 sub_region
 矿洞=mine_cave
 晶海=crystal_ocean
