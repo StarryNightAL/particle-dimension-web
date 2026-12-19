@@ -194,8 +194,12 @@
       "reason": "旧版页面归档，内容可能与现行页面重复。"
     },
     {
-      "path": "/build/",
-      "reason": "数据源与生成脚本，不是站点内容；robots.txt 已禁止抓取。"
+      "path": "/build/data/",
+      "reason": "数据源与字段规范，不是站点内容；robots.txt 已禁止抓取。"
+    },
+    {
+      "path": "/build/script/",
+      "reason": "页面生成脚本，不是站点内容；robots.txt 已禁止抓取。"
     },
     {
       "path": "/font/",

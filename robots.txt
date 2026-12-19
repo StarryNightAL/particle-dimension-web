@@ -7,7 +7,8 @@ User-agent: *
 Disallow: /archive/
 
 # 数据源与生成脚本：不是站点内容
-Disallow: /build/
+Disallow: /build/data/
+Disallow: /build/script/
 
 # 字体文件：仅用于页面渲染，无索引价值
 Disallow: /font/
