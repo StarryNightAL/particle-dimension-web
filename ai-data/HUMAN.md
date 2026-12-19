@@ -24,6 +24,7 @@
 
 - 新增或调整 AI 协作规则时，改 `ROBOT.md`；
 - 新增、删除或重命名站点页面时，同步更新 `index.json` 的 `pages`；
+- 任何对 `index.json` 的修改都要同步更新其顶层的 `updated`（`YYYY-MM-DD`）；
 - 只有目录用途、文件清单变化时才改本文件；
 - 若项目结构或流程发生大改，先更新 `README.md` / `build/README.md`，再回来检查 `ROBOT.md` 和 `index.json` 是否需要同步。
 
