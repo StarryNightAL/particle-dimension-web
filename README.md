@@ -37,7 +37,7 @@
 
 | 页面 | 路径 | 内容 |
 | --- | --- | --- |
-| 首页 | `index.html` | 序言、站点入口、贡献者名单 |
+| 首页 | `index.html` | 站点首页 |
 | 点位汇总 | `page/gazetteer.html` | 小怪、BOSS、矿物、采集物及其它点位坐标 |
 | 小怪详情 | `page/mob.html` | 小怪数据（目前为占位页） |
 | BOSS 详情 | `page/boss.html` | 各区域 BOSS 的坐标、消耗、技能与掉落 |

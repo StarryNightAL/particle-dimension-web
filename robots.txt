@@ -11,3 +11,6 @@ Disallow: /build/
 
 # 字体文件：仅用于页面渲染，无索引价值
 Disallow: /font/
+
+# 隐藏页面：不对外公开
+Disallow: /page/interesting_thing.html
