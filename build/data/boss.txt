@@ -17,7 +17,7 @@ BOSS 对象 10 个可用键；subtitle 可省略，credit_user 在 credit=false 
 "credit_add_change": 可缺省，true / false，是否追加"，由星夜StarN修改"，默认 false
 "region":            必填项，所属区域，必须与所在 bosses 的 key 一致
 "sub_region":        可缺省，所属子区域；"" / null / "None"（忽略大小写）表示直属主区域
-"summary":           必填项，摘要数组，按页面显示顺序排列，元素为 {"key": "...", "value": "..."}
+"summary":           必填项，摘要数组，按页面显示顺序排列，元素为 {"key": "...", "value": "..."}，每个元素写在一行
 "sections":          必填项，正文对象，按 key 的书写顺序渲染
 
 · name 末尾若带“（...）”的旧写法，解析器会自动拆成 name + subtitle；新数据建议直接写 subtitle。
@@ -91,22 +91,10 @@ sub_region
         "region": "石山",
         "sub_region": null,
         "summary": [
-          {
-            "key": "坐标",
-            "value": "X: 0 / Y: 0 / Z: 0"
-          },
-          {
-            "key": "召唤消耗",
-            "value": "无"
-          },
-          {
-            "key": "开启箱子消耗",
-            "value": "无"
-          },
-          {
-            "key": "箱子爆率",
-            "value": "100%-示例物品*1"
-          }
+          { "key": "坐标", "value": "X: 0 / Y: 0 / Z: 0" },
+          { "key": "召唤消耗", "value": "无" },
+          { "key": "开启箱子消耗", "value": "无" },
+          { "key": "箱子爆率", "value": "100%-示例物品*1" }
         ],
         "sections": {
           "简略介绍": "示例介绍",
