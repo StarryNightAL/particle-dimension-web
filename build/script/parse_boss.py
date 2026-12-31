@@ -534,8 +534,28 @@ def render_regions(regions: list) -> str:
     return "\n\n".join(parts)
 
 
+def render_nav(regions: list) -> str:
+    if not regions:
+        return ""
+    links = [
+        f'                        <a href="#{esc(region["id"])}" class="sub-nav-btn">{esc(region["name"])}</a>'
+        for region in regions
+    ]
+    return (
+        '            <section class="content-section">\n'
+        '                <article class="content-card">\n'
+        '                    <h2 class="content-title">BOSS详情</h2>\n'
+        '                    <nav class="sub-nav">\n'
+        + "\n".join(links)
+        + '\n                    </nav>\n'
+        '                </article>\n'
+        '            </section>'
+    )
+
+
 def render_content(regions: list) -> str:
-    return render_regions(regions)
+    parts = [render_nav(regions), render_regions(regions)]
+    return "\n\n".join(part for part in parts if part)
 
 
 # ---------- 页面模板 ----------
@@ -549,6 +569,9 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
     <link rel="stylesheet" href="../font/fonts.css">
     <link rel="stylesheet" href="../style.css">
     <style>
+        .sub-nav {
+            --subnav-gap: 16px;
+        }
         ul.skill-list {
             list-style: none;
             padding-left: 0;
