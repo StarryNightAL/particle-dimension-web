@@ -13,7 +13,8 @@ build/
 │  └─ item.json          物品实际数据
 └─ script/
    ├─ parse_boss.py      校验 BOSS 数据并生成 BOSS 页面
-   └─ parse_item.py      校验物品数据并生成物品页面
+   ├─ parse_item.py      校验物品数据并生成物品页面
+   └─ build_font_subset.py 生成站点用字的 Noto Sans SC WOFF2 子集
 ```
 
 ## 用法
@@ -35,6 +36,17 @@ python build/script/parse_item.py
 `page/new_boss.html` 与 `page/new_item.html` 已加入 `.gitignore`，不会进入版本库；它们与正式页面同级，资源路径（`../style.css` 等）可直接使用，在浏览器中打开比对后，再手工替换 `page/boss.html` 或 `page/item.html`。
 
 `parse_boss.py` 遇到校验错误会列出问题并以退出码 1 结束；`parse_item.py` 会打印警告并跳过无法解析的条目。
+
+字体子集（仅在新增文字后需要）：
+
+```bash
+python build/script/build_font_subset.py
+```
+
+- 依赖 `fontTools`、`brotli`（仅构建字体时需要，站点运行不需要）；
+- 源字体为 Google Fonts 的 `NotoSansSC[wght].ttf`，默认放在 `local/aiagent/font-source/NotoSansSC[wght].ttf`；也可以用 `--download-source` 自动下载；
+- 输出为 `font/NotoSansSC-subset.woff2`，`font/fonts.css` 已引用该文件；
+- 脚本会扫描站点 HTML / CSS / JS、`tool/forging.txt` 与 `build/data/` 的字符；新增文字后若出现系统回退字体，重新运行即可。
 
 ## 约定
 

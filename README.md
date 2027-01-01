@@ -218,7 +218,8 @@ export const myTool = {
 
 ## 字体与许可
 
-- 字体：Noto Sans SC，本地存放于 `font/woff2/`，由 `font/fonts.css` 引入；
+- 字体：Noto Sans SC，使用按站点当前用字生成的单个 WOFF2 子集 `font/NotoSansSC-subset.woff2`，由 `font/fonts.css` 引入；
+- 子集由 `build/script/build_font_subset.py` 生成（需要 `fontTools`、`brotli` 和本地源字体，详见 [`build/README.md`](build/README.md)）；新增内容如出现未收录字符会回退系统字体；
 - 许可：SIL Open Font License 1.1，详见 [`font/LICENSE`](font/LICENSE)。
 
 ## 贡献

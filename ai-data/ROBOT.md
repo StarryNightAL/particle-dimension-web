@@ -37,7 +37,7 @@ tool/                 工具页 + tool.js 注册表
 fun/                  娱乐页 + fun.js 注册表
 build/data/           boss.json / boss.txt / item.json / item.txt（提交）
 build/script/         parse_boss.py / parse_item.py（提交）
-font/                 Noto Sans SC 子集 + fonts.css
+font/                 Noto Sans SC 站点子集 + fonts.css
 picture/              图片资源
 local/                本地草稿与中间产物（git 忽略）
 ai-data/              HUMAN.md / ROBOT.md / index.json（会随站点发布）
@@ -113,8 +113,8 @@ python build/script/parse_item.py
 
 - `page/boss.html` 当前是**生成结果**，不是手写稿；改它不会回写数据。
 - `page/new_*.html` 被忽略，换机器或清理后需重新生成。
-- `font/fonts.css` 已把六个重复字重合并为 `300 900` 区间，改动前先读文件头。
-- `font/woff2/` 是 CJK 分片，希腊字母和少数生僻字会回退系统字体。
+- `font/NotoSansSC-subset.woff2` 是按站点当前用字生成的单个可变字体子集，`font/fonts.css` 只声明一条 `300 900` 字重区间；新增内容如出现缺字需运行 `build/script/build_font_subset.py`。
+- 字体子集依赖本地源字体与 `fontTools`、`brotli`；不要手工编辑字体文件。
 - `404.html` 在根目录，Cloudflare 自动使用；仓库里没有 `_redirects`。
 - `robots.txt` 只是礼貌约定，不阻止直接访问 `archive/`、`build/`。
 - Windows 控制台默认 GBK，运行 Python 前设 `PYTHONIOENCODING=utf-8`，否则中文输出可能乱码。
